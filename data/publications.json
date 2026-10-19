@@ -105,7 +105,13 @@
     "showOnHomepage": false,
     "venue": "NeurIPS 2026",
     "year": "2026",
-    "tags": []
+    "tags": [
+      {
+        "text": "Paper",
+        "class": "paper-tag",
+        "link": "https://arxiv.org/abs/2610.15846"
+      }
+    ]
   },
   {
     "title": "Decoder Gradient Shields: A Family of Provable and High-Fidelity Methods Against Gradient-Based Box-Free Watermark Removal",
