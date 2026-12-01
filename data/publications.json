@@ -1,12 +1,13 @@
 [
   {
-    "title": "V2XCrafter: Learning to Generate Driving Scene Across Agents",
+    "title": "V2VCrafter: Consistent Street-View Image Generation Across Vehicles",
     "authors": "<strong><u>Yihang Tao</u></strong>*, Yu Guo*, Senkang Hu, Yanan Ma, Zihan Fang, Sam Kwong, Yuguang Fang",
-    "type": "preprint",
+    "type": "accepted",
     "isFirstAuthor": true,
     "showOnHomepage": true,
     "featuredOrder": 3,
-    "venue": "Under Review",
+    "venue": "AAAI 2027",
+    "year": "2027",
     "thumbnail": "assets/publications/2025-v2xcrafter/thumbnail.png",
     "venueLogo": "assets/publications/2025-v2xcrafter/venue-logo.svg",
     "tags": [
