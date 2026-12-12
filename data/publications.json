@@ -252,7 +252,7 @@
     "authors": "Zhengru Fang, Jingjing Wang, Yanan Ma, <strong><u>Yihang Tao</u></strong>, Yiqin Deng, Xianhao Chen, Yuguang Fang",
     "type": "accepted",
     "isFirstAuthor": false,
-    "showOnHomepage": true,
+    "showOnHomepage": false,
     "featuredOrder": 10,
     "venue": "IEEE JSAC 2024",
     "year": "2024",
