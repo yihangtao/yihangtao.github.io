@@ -295,6 +295,9 @@ function createSelectedPublicationItem(pub) {
     venue.appendChild(venueText);
     body.appendChild(venue);
 
+    const footer = document.createElement('div');
+    footer.className = 'selected-pub-footer';
+
     if (Array.isArray(pub.tags) && pub.tags.length) {
         const links = document.createElement('div');
         links.className = 'selected-pub-links';
@@ -314,8 +317,30 @@ function createSelectedPublicationItem(pub) {
         });
 
         if (links.children.length > 0) {
-            body.appendChild(links);
+            footer.appendChild(links);
         }
+    }
+
+    const venueShort = getVenueShortName(pub.venue, pub.year);
+    const paperTag = Array.isArray(pub.tags)
+        ? pub.tags.find(tag => tag.text === 'Paper' && tag.link && tag.link !== '#')
+        : null;
+    const publicationLogo = getPublicationLogoInfo(venueShort, paperTag ? paperTag.link : '');
+
+    if (publicationLogo) {
+        const logo = document.createElement('img');
+        logo.className = 'selected-pub-logo';
+        logo.src = normalizeAssetPath(publicationLogo.src);
+        logo.alt = publicationLogo.alt;
+        logo.loading = 'lazy';
+        logo.onerror = function() {
+            this.remove();
+        };
+        footer.appendChild(logo);
+    }
+
+    if (footer.children.length > 0) {
+        body.appendChild(footer);
     }
 
     li.appendChild(body);

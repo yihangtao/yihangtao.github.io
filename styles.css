@@ -862,6 +862,29 @@ details summary {
     margin-top: 0.5rem;
 }
 
+.selected-pub-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.selected-pub-footer .selected-pub-links {
+    margin-top: 0;
+}
+
+.selected-pub-logo {
+    flex: 0 0 auto;
+    max-width: 84px;
+    max-height: 30px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin-left: auto;
+    opacity: 0.9;
+}
+
 .selected-pub-link {
     display: inline-block;
     padding: 0.05rem 0.45rem;
