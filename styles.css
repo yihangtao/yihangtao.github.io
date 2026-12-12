@@ -773,6 +773,141 @@ details summary {
     opacity: 0.92;
 }
 
+/* Homepage Selected Publications: flat list with figure on the left */
+.selected-pub-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.selected-pub-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.selected-pub-item:first-child {
+    border-top: 1px solid #e5e7eb;
+}
+
+.selected-pub-media {
+    display: block;
+    flex: 0 0 240px;
+    max-width: 240px;
+    cursor: zoom-in;
+}
+
+.selected-pub-thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #eef2f6;
+    border-radius: 4px;
+    background: #ffffff;
+}
+
+.selected-pub-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.selected-pub-title {
+    margin: 0 0 0.25rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #1e293b;
+    letter-spacing: 0;
+}
+
+.selected-pub-authors {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: #475569;
+}
+
+.selected-pub-authors strong {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.selected-pub-authors u {
+    text-decoration: none;
+}
+
+.selected-pub-venue {
+    margin: 0.15rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: #64748b;
+}
+
+.selected-pub-venue em {
+    font-style: italic;
+}
+
+.selected-pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+}
+
+.selected-pub-link {
+    display: inline-block;
+    padding: 0.05rem 0.45rem;
+    border: 1px solid rgba(212, 165, 98, 0.65);
+    border-radius: 3px;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #b88a4d;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.selected-pub-link:hover {
+    background: #d4a562;
+    border-color: #d4a562;
+    color: #ffffff;
+}
+
+.publications-list {
+    container-type: inline-size;
+}
+
+/* Stack when the content column is narrow (e.g. tablet with sidebar). */
+@container (max-width: 680px) {
+    .selected-pub-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+    }
+
+    .selected-pub-media {
+        width: 100%;
+        max-width: 360px;
+        flex-basis: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .selected-pub-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+    }
+
+    .selected-pub-media {
+        width: 100%;
+        max-width: 360px;
+        flex-basis: auto;
+    }
+}
+
 .pub-btn-preview {
     cursor: pointer;
 }

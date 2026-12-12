@@ -224,13 +224,128 @@ function renderFeaturedPublications(container, publications) {
     }
 
     const ul = document.createElement('ul');
-    ul.className = 'pub-list-ul';
+    ul.className = 'selected-pub-list';
 
     publications.forEach(pub => {
-        ul.appendChild(createFeaturedPublicationItem(pub));
+        ul.appendChild(createSelectedPublicationItem(pub));
     });
 
     container.appendChild(ul);
+}
+
+// Homepage "Selected Publications" entry: flat academic list with a small figure on the left.
+function createSelectedPublicationItem(pub) {
+    const li = document.createElement('li');
+    li.className = 'selected-pub-item';
+
+    if (pub.thumbnail) {
+        const media = document.createElement('a');
+        media.className = 'selected-pub-media';
+        media.href = normalizeAssetPath(pub.thumbnail);
+        media.target = '_blank';
+        media.rel = 'noopener noreferrer';
+        media.setAttribute('aria-label', `View figure for ${pub.title}`);
+
+        const img = document.createElement('img');
+        img.className = 'selected-pub-thumb';
+        img.src = normalizeAssetPath(pub.thumbnail);
+        img.alt = `${pub.title} figure`;
+        img.loading = 'lazy';
+
+        media.appendChild(img);
+        li.appendChild(media);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'selected-pub-body';
+
+    const title = document.createElement('h3');
+    title.className = 'selected-pub-title';
+    title.textContent = pub.displayTitle || pub.title;
+    body.appendChild(title);
+
+    const authors = document.createElement('p');
+    authors.className = 'selected-pub-authors';
+    authors.innerHTML = pub.authors;
+    body.appendChild(authors);
+
+    const venue = document.createElement('p');
+    venue.className = 'selected-pub-venue';
+    const venueText = document.createElement('em');
+    venueText.textContent = formatSelectedVenue(pub);
+    venue.appendChild(venueText);
+    body.appendChild(venue);
+
+    if (Array.isArray(pub.tags) && pub.tags.length) {
+        const links = document.createElement('div');
+        links.className = 'selected-pub-links';
+
+        pub.tags.forEach(tag => {
+            if (!tag.link || tag.link === '#') {
+                return;
+            }
+
+            const link = document.createElement('a');
+            link.className = 'selected-pub-link';
+            link.href = normalizeAssetPath(tag.link);
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = getSelectedLinkLabel(tag);
+            links.appendChild(link);
+        });
+
+        if (links.children.length > 0) {
+            body.appendChild(links);
+        }
+    }
+
+    li.appendChild(body);
+    return li;
+}
+
+function formatSelectedVenue(pub) {
+    const venueStr = String(pub.venue || '').trim();
+
+    if (!venueStr) {
+        return '';
+    }
+
+    if (/under review|preprint/i.test(venueStr)) {
+        return 'Under Review';
+    }
+
+    let fullName = getVenueFullName(venueStr, pub.year);
+    const shortName = getVenueShortName(venueStr, pub.year)
+        .replace(/'\d{2}$/, '')
+        .replace(/^IEEE\s+/, '')
+        .replace(/,\s*(Major|Minor)$/i, '');
+
+    if (shortName && !/arxiv/i.test(fullName) && !fullName.toLowerCase().includes(shortName.toLowerCase())) {
+        fullName += ` (${shortName})`;
+    }
+
+    const year = pub.year || (venueStr.match(/\b(19|20)\d{2}\b/) || [])[0];
+    if (year) {
+        fullName += `, ${year}`;
+    }
+
+    const highlight = String(pub.highlight || '').trim();
+    if (highlight) {
+        fullName += ` ${highlight}`;
+    }
+
+    return `${fullName}.`;
+}
+
+function getSelectedLinkLabel(tag) {
+    const text = String(tag.text || '').trim();
+    const link = String(tag.link || '').toLowerCase();
+
+    if (text.toLowerCase() === 'paper') {
+        return link.includes('arxiv.org') ? 'arxiv' : 'paper';
+    }
+
+    return text.toLowerCase() || 'link';
 }
 
 function renderAllPublicationsPage(container, publications) {
