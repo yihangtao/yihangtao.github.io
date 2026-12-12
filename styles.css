@@ -851,6 +851,10 @@ details summary {
     font-style: italic;
 }
 
+.selected-pub-highlight {
+    color: #c0392b;
+}
+
 .selected-pub-links {
     display: flex;
     flex-wrap: wrap;

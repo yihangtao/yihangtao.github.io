@@ -281,7 +281,17 @@ function createSelectedPublicationItem(pub) {
     const venue = document.createElement('p');
     venue.className = 'selected-pub-venue';
     const venueText = document.createElement('em');
-    venueText.textContent = formatSelectedVenue(pub);
+    const venueInfo = formatSelectedVenue(pub);
+    venueText.textContent = venueInfo.text;
+
+    if (venueInfo.badge) {
+        const badge = document.createElement('span');
+        badge.className = 'selected-pub-highlight';
+        badge.textContent = ` (${venueInfo.badge})`;
+        venueText.appendChild(badge);
+    }
+
+    venueText.appendChild(document.createTextNode('.'));
     venue.appendChild(venueText);
     body.appendChild(venue);
 
@@ -316,11 +326,11 @@ function formatSelectedVenue(pub) {
     const venueStr = String(pub.venue || '').trim();
 
     if (!venueStr) {
-        return '';
+        return { text: '', badge: '' };
     }
 
     if (/under review|preprint/i.test(venueStr)) {
-        return 'Under Review.';
+        return { text: 'Under Review', badge: '' };
     }
 
     let fullName = getVenueFullName(venueStr, pub.year);
@@ -343,12 +353,21 @@ function formatSelectedVenue(pub) {
         fullName += `, ${year}`;
     }
 
-    const highlight = String(pub.highlight || '').trim();
-    if (highlight) {
-        fullName += ` ${highlight}`;
+    return { text: fullName, badge: getHighlightBadge(pub.highlight) };
+}
+
+function getHighlightBadge(highlight) {
+    const value = String(highlight || '').toLowerCase();
+
+    if (value.includes('oral')) {
+        return 'Oral';
     }
 
-    return `${fullName}.`;
+    if (value.includes('spotlight')) {
+        return 'Spotlight';
+    }
+
+    return '';
 }
 
 // First edition anchors for the conference series shown on the homepage.
