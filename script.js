@@ -320,7 +320,7 @@ function formatSelectedVenue(pub) {
     }
 
     if (/under review|preprint/i.test(venueStr)) {
-        return 'Under Review';
+        return 'Under Review.';
     }
 
     let fullName = getVenueFullName(venueStr, pub.year);
@@ -329,7 +329,7 @@ function formatSelectedVenue(pub) {
         .replace(/^IEEE\s+/, '')
         .replace(/,\s*(Major|Minor)$/i, '');
 
-    if (shortName && !/arxiv/i.test(fullName) && !fullName.toLowerCase().includes(shortName.toLowerCase())) {
+    if (shortName && !/arxiv/i.test(fullName)) {
         fullName += ` (${shortName})`;
     }
 
@@ -808,8 +808,8 @@ function getVenueFullName(venueStr, year) {
     // Conference Full Names Mapping (With Year Suffix)
     if (s.includes('NeurIPS')) return 'Annual Conference on Neural Information Processing Systems';
     if (s.includes('ICML')) return 'International Conference on Machine Learning';
-    if (s.includes('CVPR')) return 'IEEE/CVF Conference on Computer Vision and Pattern Recognition';
-    if (s.includes('ICCV')) return 'IEEE/CVF International Conference on Computer Vision';
+    if (s.includes('CVPR')) return 'IEEE Conference on Computer Vision and Pattern Recognition';
+    if (s.includes('ICCV')) return 'International Conference on Computer Vision';
     if (s.includes('ECCV')) return 'European Conference on Computer Vision';
     if (s.includes('ICRA')) return 'IEEE International Conference on Robotics and Automation';
     if (s.includes('AAAI')) return 'AAAI Conference on Artificial Intelligence';
