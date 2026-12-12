@@ -706,7 +706,7 @@ details summary {
     border-bottom: 1px solid #e5e7eb;
 }
 
-.education-logo-frame {
+.compact-frame {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -719,6 +719,12 @@ details summary {
     border: 1px solid #e5e7eb;
     border-radius: 8px;
     background: #ffffff;
+}
+
+.compact-frame-icon {
+    color: #d4a562;
+    font-size: 1.4rem;
+    line-height: 1;
 }
 
 .education-logo {
@@ -780,6 +786,104 @@ details summary {
 
 .education-date {
     margin-top: 0.16rem;
+}
+
+/* Research Thrust */
+#research-thrust {
+    container-type: inline-size;
+}
+
+.research-intro {
+    margin: 0 0 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #475569;
+    text-align: justify;
+}
+
+.research-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@container (max-width: 700px) {
+    .research-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+.research-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 0;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.research-details {
+    min-width: 0;
+}
+
+.research-title {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.research-desc {
+    margin: 0.18rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #64748b;
+}
+
+/* Academic Service */
+.service-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.service-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 0;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.service-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    line-height: 1.4;
+}
+
+.service-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.service-role {
+    margin-top: 0.08rem;
+    font-size: 0.84rem;
+    color: #64748b;
+}
+
+.service-desc {
+    margin-top: 0.12rem;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: #64748b;
 }
 
 /* Publication Thumbnail & Layout */
