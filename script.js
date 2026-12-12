@@ -239,18 +239,27 @@ function createSelectedPublicationItem(pub) {
     li.className = 'selected-pub-item';
 
     if (pub.thumbnail) {
+        const preferredThumbnail = getPreferredThumbnail(pub.thumbnail);
+
         const media = document.createElement('a');
         media.className = 'selected-pub-media';
-        media.href = normalizeAssetPath(pub.thumbnail);
+        media.href = preferredThumbnail.primary;
         media.target = '_blank';
         media.rel = 'noopener noreferrer';
         media.setAttribute('aria-label', `View figure for ${pub.title}`);
 
         const img = document.createElement('img');
         img.className = 'selected-pub-thumb';
-        img.src = normalizeAssetPath(pub.thumbnail);
+        img.src = preferredThumbnail.primary;
         img.alt = `${pub.title} figure`;
         img.loading = 'lazy';
+        img.onerror = function() {
+            if (this.src !== preferredThumbnail.fallback) {
+                this.onerror = null;
+                this.src = preferredThumbnail.fallback;
+                media.href = preferredThumbnail.fallback;
+            }
+        };
 
         media.appendChild(img);
         li.appendChild(media);

@@ -842,8 +842,9 @@ details summary {
 .selected-pub-venue {
     margin: 0.15rem 0 0;
     font-size: 0.9375rem;
+    font-weight: 500;
     line-height: 1.55;
-    color: #64748b;
+    color: #334155;
 }
 
 .selected-pub-venue em {
