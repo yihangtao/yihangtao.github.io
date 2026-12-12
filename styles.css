@@ -677,6 +677,111 @@ details summary {
     color: #1e293b; /* primary */
 }
 
+/* Education Section */
+#educations {
+    container-type: inline-size;
+}
+
+.education-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@container (max-width: 700px) {
+    .education-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+.education-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 0;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.education-logo-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 72px;
+    width: 72px;
+    height: 64px;
+    padding: 6px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.education-logo {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.education-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    line-height: 1.4;
+}
+
+.education-degree {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.education-school {
+    margin-top: 0.08rem;
+    font-size: 0.9rem;
+    color: #b88a4d;
+    text-decoration: none;
+}
+
+.education-school:hover {
+    text-decoration: underline;
+}
+
+.education-dept,
+.education-adviser,
+.education-date {
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: #64748b;
+}
+
+.education-dept {
+    margin-top: 0.12rem;
+}
+
+.education-adviser {
+    margin-top: 0.08rem;
+}
+
+.education-adviser a {
+    color: #b88a4d;
+    text-decoration: none;
+}
+
+.education-adviser a:hover {
+    text-decoration: underline;
+}
+
+.education-date {
+    margin-top: 0.16rem;
+}
+
 /* Publication Thumbnail & Layout */
 .pub-content-wrapper {
     width: 100%;
