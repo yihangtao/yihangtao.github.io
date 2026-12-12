@@ -334,6 +334,11 @@ function formatSelectedVenue(pub) {
     }
 
     const year = pub.year || (venueStr.match(/\b(19|20)\d{2}\b/) || [])[0];
+    const ordinal = getConferenceOrdinal(venueStr, year);
+    if (ordinal) {
+        fullName = `The ${ordinal}${getOrdinalSuffix(ordinal)} ${fullName}`;
+    }
+
     if (year) {
         fullName += `, ${year}`;
     }
@@ -344,6 +349,38 @@ function formatSelectedVenue(pub) {
     }
 
     return `${fullName}.`;
+}
+
+// First edition anchors for the conference series shown on the homepage.
+const CONFERENCE_FIRST_EDITION = {
+    NeurIPS: 1986,
+    AAAI: 1986,
+    CVPR: 1983,
+    ICRA: 1983
+};
+
+function getConferenceOrdinal(venueStr, year) {
+    const numericYear = parseInt(year, 10);
+    if (!numericYear) {
+        return null;
+    }
+
+    for (const [name, firstEditionYear] of Object.entries(CONFERENCE_FIRST_EDITION)) {
+        if (String(venueStr || '').includes(name)) {
+            return numericYear - firstEditionYear;
+        }
+    }
+
+    return null;
+}
+
+function getOrdinalSuffix(value) {
+    const mod100 = value % 100;
+    if (mod100 >= 11 && mod100 <= 13) {
+        return 'th';
+    }
+
+    return { 1: 'st', 2: 'nd', 3: 'rd' }[value % 10] || 'th';
 }
 
 function getSelectedLinkLabel(tag) {
